@@ -1,0 +1,80 @@
+
+SALES ANALYTICS DATA DICTIONARY
+===============================
+
+1. SALES_DATA.CSV - Datos de ventas con patrones estacionales
+---------------------------------------------------------
+- date: Fecha de venta (YYYY-MM-DD)
+- product: Nombre del producto (tomatoes, strawberries, avocados)
+- sales_kg: Cantidad vendida en kilogramos
+- region: Región geográfica (North, South, Central, East, West)
+- price_per_kg: Precio por kilogramo
+- warehouse_stock: Stock disponible en almacén (kg)
+- weather_temp: Temperatura promedio (Celsius)
+- promotion_active: Si hay promoción activa (0/1)
+- revenue: Ingresos totales (sales_kg * price_per_kg)
+
+2. CUSTOMER_TRANSACTIONS.CSV - Transacciones de clientes
+------------------------------------------------------
+- transaction_id: ID único de transacción
+- customer_id: ID único del cliente
+- transaction_date: Fecha de transacción (YYYY-MM-DD)
+- product_category: Categoría de productos comprados
+- quantity_kg: Cantidad comprada en kilogramos
+- unit_price: Precio por unidad
+- discount_percent: Porcentaje de descuento aplicado
+- payment_method: Método de pago (credit, cash, transfer)
+- salesperson: ID del representante de ventas
+- customer_type: Tipo de cliente (retail, wholesale, distributor)
+- region: Región del cliente
+- subtotal: Monto antes de descuento
+- discount_amount: Descuento aplicado
+- total_amount: Monto final pagado
+
+3. CUSTOMER_MASTER.CSV - Información de clientes
+-----------------------------------------------
+- customer_id: ID único del cliente
+- customer_name: Nombre del cliente
+- customer_type: Tipo de negocio (retail, wholesale, distributor)
+- region: Región geográfica
+- signup_date: Fecha de registro (YYYY-MM-DD)
+- credit_limit: Límite de crédito
+
+4. PRICING_DATA.CSV - Datos de pricing y sensibilidad
+----------------------------------------------------
+- customer_id: ID único del cliente
+- customer_type: Tipo de negocio
+- region: Región geográfica
+- price_sensitivity: Coeficiente de elasticidad de precio
+- avg_order_value: Valor promedio de pedido
+- total_spent_12m: Total gastado en últimos 12 meses
+- transaction_count_12m: Número de transacciones en 12 meses
+- avg_discount_used: Porcentaje promedio de descuento usado
+- credit_limit: Límite de crédito del cliente
+- preferred_payment: Método de pago más usado
+
+5. DELIVERY_ROUTES.CSV - Rutas de entrega
+-----------------------------------------
+- delivery_id: ID único de entrega
+- week: Número de semana
+- day: Día de la semana (1=Lunes, 5=Viernes)
+- date: Fecha de entrega (YYYY-MM-DD)
+- location_id: ID único de ubicación
+- location_name: Nombre de la ubicación
+- lat: Coordenada de latitud
+- lon: Coordenada de longitud
+- location_type: Tipo de ubicación de entrega
+- distance_from_depot_km: Distancia desde depósito central (km)
+- estimated_delivery_time_min: Tiempo estimado de entrega (minutos)
+- actual_delivery_time_min: Tiempo real de entrega (minutos)
+- fuel_cost_mxn: Costo de combustible para entrega (Pesos MXN)
+- order_weight_kg: Peso del pedido entregado (kg)
+- driver_id: ID del conductor
+- vehicle_id: ID del vehículo
+- delivery_status: Estado (completed, delayed, failed)
+
+NOTAS DE USO:
+- Todas las fechas están en formato YYYY-MM-DD
+- Los montos están en moneda local (MXN para México)
+- Las coordenadas están en grados decimales
+- Los datasets están diseñados para trabajar juntos usando customer_id y location_id
